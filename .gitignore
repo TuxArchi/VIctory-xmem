@@ -9,6 +9,9 @@
 /target*/
 /tests/fixtures/*/target/
 
+# Release artifacts (se suben como assets de GitHub Releases)
+/dist/
+
 # Local configuration (contains paths to YOUR files)
 /victory.toml
 
