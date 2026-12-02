@@ -76,6 +76,21 @@ if [ -f "$root/local/menu.conf" ]; then
   done < "$root/local/menu.conf"
 fi
 for kv in "$@"; do case "$kv" in *=*) export "$kv";; esac; done
+# VIctory Series S fix
+# Series S: the title's upscaler picker picks its console FidelityFX
+# (amd_fidelityfx_upscaler_xbox.dll), which the host policy refuses; its FSR
+# passes then fail and the 3D scene stays black while the interface draws.
+# Keep the title's own upscaler (720p -> 1080p at a 1080p output) unless
+# run.conf or the command line chose one. VICTORY_FSR_4K is Series X only.
+if [ "${CONSOLE:-series-x}" = series-s ]; then
+  if [ -n "${VICTORY_FSR_4K:-}" ]; then
+    echo "series s: VICTORY_FSR_4K is Series X only; left off"
+    unset VICTORY_FSR_4K
+  fi
+  if [ -z "${VICTORY_UPSCALER:-}" ]; then
+    export VICTORY_UPSCALER=6
+  fi
+fi
 # lsfg-vk (Lossless Scaling frame generation, a Vulkan layer) only when asked for, by naming the profile
 # (lsfg-vk 2.x: LSFGVK_PROFILE=<profile name>) or the entry (lsfg-vk 1.0: LSFG_PROCESS=<exe name>) in the
 # environment, run.conf or as an argument. victory.exe keeps it off in its pipeline workers (run.rs).
