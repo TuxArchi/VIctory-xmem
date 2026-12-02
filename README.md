@@ -8,6 +8,10 @@ Este repositorio mantiene una copia del proyecto con estos ajustes:
 - VRAM de la GPU mostrada con redondeo correcto.
 - Peso del conjunto de datos calculado de forma recursiva (incluye subdirectorios).
 - Perfil Series S: selección de upscaler corregida.
+- Instalación desde cero: si la carpeta de destino existe, se elimina antes de clonar.
+- El instalador descarga este fork.
+
+> La instalación desde cero elimina la carpeta de destino completa.
 
 ## Aplicación
 

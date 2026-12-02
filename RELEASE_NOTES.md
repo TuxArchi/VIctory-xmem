@@ -1,6 +1,4 @@
-# v0.1.0-fork.1
-
-Primera publicación del fork.
+# v0.1.0-fork.2
 
 ## Aplicación
 
@@ -8,6 +6,10 @@ Primera publicación del fork.
 - VRAM de la GPU con redondeo correcto.
 - Peso del conjunto de datos con los subdirectorios incluidos.
 - Perfil Series S: selección de upscaler corregida.
+- Instalación desde cero: si la carpeta de destino ya existe, se elimina antes de clonar.
+- El instalador descarga este fork.
+
+> La instalación desde cero borra la carpeta de destino completa.
 
 ## Verificación
 
